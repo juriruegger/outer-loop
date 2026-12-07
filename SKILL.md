@@ -46,7 +46,7 @@ shows which repos each fault tag was seen in.
 
 The loop's own unattended edits go only to the private overlays in `<data>/local/`. It
 never pushes this skill: a change to a base prompt or the script becomes a proposal patch
-(`retro.py propose <id>`) that the owner reads and applies (`retro.py apply-proposal <id>`).
+(`retro.py propose <id> <files>`) that the owner reads and applies (`retro.py apply-proposal <id>`).
 
 ## For any agent
 

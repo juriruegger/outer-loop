@@ -68,7 +68,7 @@ one unit with zero faults, and check them against the raw transcripts. Count fal
 (not real, or the wrong cause) and missed faults. If the retro is systematically wrong,
 edit `{{data}}/local/unit-retro.md` or `{{data}}/local/taxonomy.md` (an overlay section with a
 base section's heading replaces it), or, for the script or a base text every owner would
-want, write a proposal (`{{retro}} propose <id>`). Record each as a change with `layer:
+want, write a proposal (`{{retro}} propose <id> <files>`). Record each as a change with `layer:
 retro` (`skill` for a proposal), then run `{{retro}} record <id> --by audit`, one change at a
 time, so {{owner}} can revert each one on its own.
 

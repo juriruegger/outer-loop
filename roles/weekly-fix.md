@@ -155,8 +155,8 @@ The loop's prompts, taxonomy and script live in two places:
   {{owner}} the second.
 - **The skill** (`{{skill}}`), which is public: never push to it and never change it
   directly. When the base prompt or the script itself is wrong (for example a misattributed
-  session), edit the skill checkout, run `{{retro}} propose <id>` to save the edit as
-  `proposals/<id>.patch` (it restores the checkout), and record it with `proposal:
+  session), edit the skill checkout, run `{{retro}} propose <id> <files you edited>` to save
+  the edit as `proposals/<id>.patch` (it restores those files), and record it with `proposal:
   proposals/<id>.patch` and `status: awaiting-review`. {{owner}} reads it and applies it
   with `{{retro}} apply-proposal <id>`. Write nothing private in a proposal: no employer,
   repo, person or ticket names; `{{retro}} check-public` is run on it before it lands.

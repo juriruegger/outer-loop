@@ -25,7 +25,7 @@ Subcommands:
   reverts              find merged reverts of the owner's PRs; list units whose retro must explain one
   record ID            after a fixer or audit change: save its revert patch, log it in CHANGELOG.md, commit
   revert ID            undo a recorded change (personal and local loop files); prints the steps for a repo PR
-  propose ID           save the uncommitted edits in the skill checkout as proposals/ID.patch and undo them
+  propose ID FILE...   save the edits to those skill files as proposals/ID.patch and restore the files
   apply-proposal ID    owner only: apply a proposal to the skill checkout and commit it (never pushes)
   check-public         fail when a tracked file of the skill holds a term from the config's public_denylist
 """
@@ -1491,8 +1491,17 @@ def git(*a, check=True):
 
 
 def present(paths):
-    """Paths that exist or are tracked; git refuses a pathspec that matches nothing."""
-    return [p for p in paths if os.path.exists(f"{ROOT}/{p}") or git("ls-files", "--", p, check=False).strip()]
+    """Paths git can match: tracked now or at HEAD, or holding at least one file on disk. Git refuses a
+    pathspec that matches nothing, such as an empty directory."""
+    def has_files(p):
+        full = f"{ROOT}/{p}"
+        return os.path.isfile(full) or any(files for _, _, files in os.walk(full))
+
+    def known(p):
+        return (git("ls-files", "--", p, check=False).strip()
+                or git("ls-tree", "-r", "--name-only", "HEAD", "--", p, check=False).strip())
+
+    return [p for p in paths if has_files(p) or known(p)]
 
 
 def loop_files():
@@ -1717,17 +1726,26 @@ def cmd_sync(args):
 
 
 def cmd_propose(args):
-    """Save every uncommitted edit in the skill checkout as proposals/<id>.patch, then undo the edits.
-    The loop never pushes the skill: the owner reads the patch and applies it with `apply-proposal`."""
-    run("git", "-C", SKILL, "add", "-A")
-    patch = run("git", "-C", SKILL, "diff", "--cached").stdout
+    """Save the edits to the named files of the skill checkout as proposals/<id>.patch, then restore those
+    files. The loop never pushes the skill: the owner reads the patch and applies it with `apply-proposal`."""
+    files = [os.path.relpath(os.path.abspath(f), SKILL) if os.path.isabs(f) else f for f in args.files]
+    if any(f.startswith("..") for f in files):
+        sys.exit("name files inside the skill checkout")
+    run("git", "-C", SKILL, "add", "-N", "--", *files)
+    patch = run("git", "-C", SKILL, "diff", "--", *files).stdout
     if not patch:
-        sys.exit("no edits in the skill checkout")
+        sys.exit("those files have no edits in the skill checkout")
     os.makedirs(f"{ROOT}/proposals", exist_ok=True)
     path = f"{ROOT}/proposals/{args.id}.patch"
     open(path, "w").write(patch)
-    run("git", "-C", SKILL, "reset", "-q", "--hard", "HEAD")
-    print(f"saved {path} and restored the skill checkout; name it as `proposal: proposals/{args.id}.patch` "
+    tracked = set(run("git", "-C", SKILL, "ls-tree", "-r", "--name-only", "HEAD", "--", *files).stdout.split())
+    for f in files:
+        if f in tracked:
+            run("git", "-C", SKILL, "checkout", "HEAD", "--", f)
+        else:
+            run("git", "-C", SKILL, "rm", "-q", "--cached", "--", f)
+            os.remove(os.path.join(SKILL, f))
+    print(f"saved {path} and restored {', '.join(files)}; name it as `proposal: proposals/{args.id}.patch` "
           f"in data/changes/{args.id}.md with `status: awaiting-review`")
 
 
@@ -1811,6 +1829,7 @@ def main():
     p.set_defaults(fn=cmd_prompt)
     p = sub.add_parser("propose")
     p.add_argument("id", help="change id, the name of data/changes/<id>.md")
+    p.add_argument("files", nargs="+", help="the skill files the proposal changes, relative to the skill")
     p.set_defaults(fn=cmd_propose)
     p = sub.add_parser("apply-proposal")
     p.add_argument("id")
