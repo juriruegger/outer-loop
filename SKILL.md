@@ -11,10 +11,10 @@ and tools the agents read so those faults stop, and later judges whether each ch
 
 Two places hold it:
 - **this skill** (public): the role prompts in `roles/`, the taxonomy, and `scripts/retro.py`;
-- **the data repo** (private, `$OUTER_LOOP_DATA`, default `~/agent-retro`): `config.json`,
-  the owner's overlays in `local/`, faults, metrics, change records, reports, and a mirror
-  of the personal agent files. Every run pulls it first and pushes it at the end, so every
-  machine and repo sees the same history.
+- **the data directory** (`$OUTER_LOOP_DATA`, default `~/agent-retro`): a local git repo,
+  never pushed, with `config.json`, the owner's overlays in `local/`, faults, metrics,
+  change records, reports, and a mirror of the personal agent files. One directory serves
+  every repo the owner works in.
 
 Run the tool as `<data>/bin/retro.py` (a shim that finds the skill), or
 `python3 <this skill>/scripts/retro.py` with `OUTER_LOOP_DATA` set.
@@ -54,7 +54,7 @@ never pushes this skill: a change to a base prompt or the script becomes a propo
   Acknowledge it in one line and carry on; the unit retro reads it from the transcript.
 - The owner labels a fault: `retro.py label <fault id> wrong|right <why>`.
 - The owner undoes a change: `retro.py revert <id> --check`, then `retro.py revert <id>`.
-  `CHANGELOG.md` in the data repo lists every change.
+  `CHANGELOG.md` in the data directory lists every change.
 - Numbers: `retro.py stats`, `tags`, `faults` (each takes `--since`, `--by reviewed` and
   `--repo`), `trend <tag> --split <date>`, `cost`.
 
@@ -65,10 +65,9 @@ never pushes this skill: a change to a base prompt or the script becomes a propo
    creates the data directory from `templates/`. Fill in `config.json`: the owner's name and
    GitHub login, the repos with their checkouts and memory directories, the personal files
    to mirror, and `public_denylist` (terms that must never reach this public skill).
-3. Make the data directory a private repo and push it.
-4. `ln -s ../../scripts/pre-push ~/.claude/skills/outer-loop/.git/hooks/pre-push` so a push of
+3. `ln -s ../../scripts/pre-push ~/.claude/skills/outer-loop/.git/hooks/pre-push` so a push of
    this skill fails when a tracked file holds a denylisted term.
-5. Schedule the three roles.
+4. Schedule the three roles.
 
 It reads Claude Code transcripts (`~/.claude/projects`), Codex rollouts (`~/.codex`) and,
 when present, T3's thread database. Transcripts stay on the machine that made them, so run

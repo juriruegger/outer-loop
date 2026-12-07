@@ -9,7 +9,7 @@ does.
 
 ## 1. Gather
 
-1. `{{retro}} sync`, then `{{retro}} snapshot -m "snapshot: before audit $(date +%F)"`.
+1. `{{retro}} snapshot -m "snapshot: before audit $(date +%F)"`.
 2. `{{retro}} stats` for the overall trend: weighted tokens, agent-minutes, human messages,
    interrupts and fault rates per reviewed unit, by week, and `{{retro}} cost` for what the
    retros themselves cost.
@@ -93,5 +93,5 @@ If this audit itself should work differently, say so in the report for {{owner}}
    evidence, retro accuracy, edits to the fixer or the retro, open proposals, and
    proposals for {{owner}}.
 2. `{{retro}} snapshot -m "audit <YYYY-MM>"`, then `git -C {{data}} add -A && git -C {{data}}
-   commit -m "audit <YYYY-MM>"`, then `{{retro}} sync`.
+   commit -m "audit <YYYY-MM>"`.
 3. Reply with the report.

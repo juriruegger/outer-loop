@@ -31,7 +31,7 @@ that file.
 
 ## 1. Gather
 
-1. `{{retro}} sync`, then `{{retro}} snapshot -m "snapshot: before weekly fix $(date +%F)"`.
+1. `{{retro}} snapshot -m "snapshot: before weekly fix $(date +%F)"`.
 2. Update every change with `status: awaiting-review`:
    - from its PR (`gh pr view <url> --json state,mergedAt,closedAt,comments,reviews`): merged
      → set `status: active`, `effective` to the merge date and `review_after` 14 days later;
@@ -222,5 +222,5 @@ file by hand.
      any agent to.";
    - proposals that need {{owner}}'s decision.
 3. `git -C {{data}} add -A data reports local proposals CHANGELOG.md && git -C {{data}} commit
-   -m "weekly fix <date>"`, then `{{retro}} sync`.
+   -m "weekly fix <date>"`.
 4. Reply with that report.

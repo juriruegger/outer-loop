@@ -6,11 +6,10 @@ A unit of review is a merged PR, a closed PR, or a T3 worktree thread with no PR
 Its key is the PR number (prefixed with the repo's key_prefix for every repo but the first one) or
 t-<thread id prefix>.
 
-The data lives in a separate private git repo: $OUTER_LOOP_DATA, default ~/agent-retro.
+The data lives in a separate local git repo that is never pushed: $OUTER_LOOP_DATA, default ~/agent-retro.
 
 Subcommands:
   init                 create the data directory from the templates
-  sync                 pull the data repo (and fast-forward the skill), then push the data repo
   prompt ROLE          print a role's prompt: the skill's base with the owner's local overlay applied
   pending              units that have no fault file yet, oldest first
   extract KEY          write data/metrics/KEY.json and cache/KEY/{conversation,condensed,instructions}.md
@@ -1640,7 +1639,7 @@ def cmd_revert(args):
     git("commit", "-q", "-m", f"revert {cid}", "--", *paths)
 
 
-# ---------------------------------------------------------------- prompts, sync, proposals
+# ---------------------------------------------------------------- prompts, proposals
 
 ROLES = ("daily", "unit-retro", "weekly-fix", "audit", "taxonomy")
 
@@ -1703,26 +1702,6 @@ def cmd_prompt(args):
 
 def run(*a, cwd=None):
     return subprocess.run(list(a), cwd=cwd, capture_output=True, text=True)
-
-
-def cmd_sync(args):
-    """Pull the data repo, fast-forward the skill when its checkout is clean, push the data repo."""
-    if run("git", "-C", SKILL, "rev-parse", "--abbrev-ref", "@{u}").returncode == 0:
-        if run("git", "-C", SKILL, "status", "--porcelain").stdout.strip():
-            print("skill: local edits, not updated (turn them into a proposal or discard them)")
-        else:
-            r = run("git", "-C", SKILL, "pull", "--ff-only", "-q")
-            print("skill: up to date" if r.returncode == 0 else f"skill: pull failed: {r.stderr.strip()}")
-    if not run("git", "-C", ROOT, "remote").stdout.strip():
-        print("data: no remote, nothing to sync")
-        return
-    r = run("git", "-C", ROOT, "pull", "--rebase", "--autostash", "-q")
-    if r.returncode != 0:
-        sys.exit(f"data: pull failed, resolve it before the run goes on:\n{r.stdout}{r.stderr}")
-    r = run("git", "-C", ROOT, "push", "-q")
-    if r.returncode != 0:
-        sys.exit(f"data: push failed:\n{r.stderr}")
-    print("data: pulled and pushed")
 
 
 def cmd_propose(args):
@@ -1816,14 +1795,13 @@ def cmd_init(args):
     os.chmod(f"{ROOT}/bin/retro.py", 0o755)
     if not os.path.isdir(f"{ROOT}/.git"):
         run("git", "init", "-q", "-b", "main", ROOT)
-    print(f"data directory ready at {ROOT}; fill in config.json, then commit and add a private remote")
+    print(f"data directory ready at {ROOT}; fill in config.json and commit it; never push it anywhere public")
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("init").set_defaults(fn=cmd_init)
-    sub.add_parser("sync").set_defaults(fn=cmd_sync)
     p = sub.add_parser("prompt")
     p.add_argument("role", choices=ROLES)
     p.set_defaults(fn=cmd_prompt)

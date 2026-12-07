@@ -10,10 +10,8 @@ The loop's repos:
 
 ## 1. Start
 
-1. `{{retro}} sync`. It pulls the data repo, so another machine's runs and {{owner}}'s labels
-   are in, and fast-forwards the skill. If the pull fails, stop and report it.
-2. `{{retro}} snapshot -m "snapshot: daily $(date +%F)"`. This records any change {{owner}}
-   made to the personal agent files since the last run.
+`{{retro}} snapshot -m "snapshot: daily $(date +%F)"`. This records any change {{owner}}
+made to the personal agent files since the last run.
 
 ## 2. Pick the units
 
@@ -61,7 +59,7 @@ Reverted units not reviewed yet need nothing extra; their normal retro covers th
 ## 6. Finish
 
 1. `git -C {{data}} add data state && git -C {{data}} commit -m "retro: <keys>"` (skip when
-   nothing changed), then `{{retro}} sync` so the results reach the data repo's remote.
+   nothing changed).
 2. Reply with a short report: units reviewed, faults by category, each high-severity fault,
    each of {{owner}}'s `retro:` flags and each revert in one line, any unit that failed, the
    output of `{{retro}} cost`, and how many units are still pending.
