@@ -1,0 +1,37 @@
+{
+  "owner": "Alex",
+  "author": "alex-github-login",
+  "since": "2026-01-01",
+  "daily_cap": 12,
+  "branch_prefix": "outer-loop/",
+  "skill_dir": "~/.claude/skills/outer-loop",
+  "repos": [
+    {
+      "slug": "alex/main-project",
+      "aliases": [],
+      "key_prefix": "",
+      "checkout": "~/main-project",
+      "default_branch": "main",
+      "since": "2026-01-01",
+      "issue_key": "PROJ-\\d+",
+      "instructions": ["AGENTS.md"],
+      "memory": "~/.claude/projects/-home-alex-main-project/memory"
+    },
+    {
+      "slug": "alex/side-project",
+      "key_prefix": "side",
+      "checkout": "~/side-project",
+      "instructions": ["CLAUDE.md"]
+    }
+  ],
+  "snapshot_paths": [
+    "~/.claude/CLAUDE.md",
+    "~/.claude/settings.json",
+    "~/.claude/agents",
+    "~/.claude/skills",
+    "~/.claude/hooks",
+    "~/.claude/projects/-home-alex-main-project/memory",
+    "~/.codex/AGENTS.md"
+  ],
+  "public_denylist": ["my-employer", "internal-hostname"]
+}

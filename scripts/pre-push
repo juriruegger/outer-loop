@@ -1,0 +1,5 @@
+#!/bin/sh
+# Refuses a push of the public skill when a tracked file holds a term from the data repo's
+# public_denylist. Install: ln -s ../../scripts/pre-push .git/hooks/pre-push
+skill="$(git rev-parse --show-toplevel)"
+exec python3 "$skill/scripts/retro.py" check-public
