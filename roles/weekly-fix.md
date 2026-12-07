@@ -111,6 +111,28 @@ themselves:
   skills through a PR when the whole team should have it. Never put one repo's facts in a
   global file: every other repo's agents would pay to read them.
 
+A guide's place is its mark: what sits in a repo's memory directory or checkout belongs to
+that repo, and everything else loads in every repo. `{{retro}} guides` lists each guide
+with the repo it belongs to. `record` refuses a change whose `scope` is one repo while it
+edits a file every repo loads. When a guide for one repo has no place of its own (a
+personal skill, for example), leave it where it is, add its path under `guides.scopes` in
+`{{data}}/config.json` with the repo's slug, and list it in the report: `guides` then
+shows it with "loads in every repo".
+
+**Cloud sessions.** A cloud session starts from a fresh clone and loads nothing from this
+machine, so it gets a copy: `{{retro}} cloud-script` writes `{{data}}/cloud/setup.sh`,
+which {{owner}} pastes into the cloud environment. When `config.json` has `guides.cloud`,
+decide for each change whether it also applies there, and write `cloud: yes` or `cloud: no`
+in its record:
+- a change to a tool, hook, setting or skill is `no`: none of those travel;
+- a section of the global instruction file travels unless its heading is listed in
+  `guides.cloud.skip_sections`. List a new section there when it is about this machine or
+  its tools;
+- a repo's memory note travels only when `guides.cloud.notes` names it under the repo's
+  slug (file names, `*` allowed). Add a note when an agent in a fresh clone needs it; leave
+  out anything about this machine, its paths or its running services.
+A repo PR needs none of this: the clone already holds it.
+
 Then the layer. Prefer, in this order: removing the instruction that caused the fault > a
 tool or script that makes the wrong action impossible or the right one easy > a hook > a
 sharper rule where the agent will read it at the moment it matters > a memory note.
@@ -172,6 +194,7 @@ date: <YYYY-MM-DD>
 kind: remove | narrow | sharpen | move | add | tool | revert
 tags: [<tag>, …]            # the fault tags this change should reduce
 scope: all-repos | <owner/repo>
+cloud: yes | no             # only when config.json has guides.cloud: does it also apply in a cloud session?
 layer: personal-claude-md | personal-memory | personal-codex-agents-md | personal-skill | personal-settings | repo-agents-md | repo-skill | repo-settings-or-hook | repo-tooling | repo-docs | retro | skill
 files: [<paths changed>]
 pr: <PR URL or null>
@@ -207,7 +230,8 @@ file by hand.
 ## 6. Finish
 
 1. `{{retro}} snapshot -m "weekly fix <date>: <change ids>"` so the personal-file diffs land
-   in git next to the change records.
+   in git next to the change records. Then `{{retro}} cloud-script`: it rewrites
+   `cloud/setup.sh` when the guides a cloud session gets have changed, and says so.
 2. Write `reports/weekly/<date>.md`:
    - the week's numbers (from `stats`);
    - the tags you picked and why, with the scope you chose, and the ones you skipped and why;
@@ -216,11 +240,15 @@ file by hand.
      {{owner}}'s personal files, that caused a fault or that you found stale or conflicting,
      with its path, the text, and the evidence, whether or not you changed it this week;
    - **Waiting for {{owner}}'s review**: every open outer-loop PR and every proposal not yet
-     applied;
+     applied; and, when `cloud-script` rewrote the script, "paste `{{data}}/cloud/setup.sh`
+     into the cloud environment's setup script" with its new version;
+   - **Guides in the wrong place**: every line of `{{retro}} guides` marked "loads in every
+     repo", and every note in a repo's memory directory that is about how {{owner}} works
+     rather than about that codebase, so agents in other repos never see it;
    - **This week's faults**: the output of `{{retro}} faults --by reviewed --since <7 days
      ago>`, with the line "Mark a wrong one with `{{retro}} label <id> wrong <why>`, or tell
      any agent to.";
    - proposals that need {{owner}}'s decision.
-3. `git -C {{data}} add -A data reports local proposals CHANGELOG.md && git -C {{data}} commit
+3. `git -C {{data}} add -A data reports local proposals cloud CHANGELOG.md && git -C {{data}} commit
    -m "weekly fix <date>"`, then `{{retro}} sync`.
 4. Reply with that report.

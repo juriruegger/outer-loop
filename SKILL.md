@@ -44,6 +44,13 @@ skill, settings). A fault about one codebase is fixed in that repo's own layer: 
 memory directory, or its instruction files through a PR the owner reviews. `retro.py tags`
 shows which repos each fault tag was seen in.
 
+A guide's place marks whose it is: a repo's memory directory or checkout is that repo's,
+everything else loads in every repo. `retro.py guides` lists them, and `retro.py record`
+refuses a change scoped to one repo that edits a file every repo loads. Cloud sessions
+load nothing from the owner's machine: `retro.py cloud-script` writes
+`<data>/cloud/setup.sh`, which holds the global rules and each repo's chosen notes, for the
+owner to paste into the cloud environment's setup script.
+
 The loop's own unattended edits go only to the private overlays in `<data>/local/`. It
 never pushes this skill: a change to a base prompt or the script becomes a proposal patch
 (`retro.py propose <id> <files>`) that the owner reads and applies (`retro.py apply-proposal <id>`).
