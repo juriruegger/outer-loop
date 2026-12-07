@@ -1,78 +1,119 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 470" role="img" aria-label="Each role's run reads the public skill's base prompts and the private data repo's overlays, then pushes its results to the data repo. The loop proposes skill changes as patches that only you apply. Its fixes land in global files when a fault shows up in several repos, and in that repo's own layer when it is about one codebase.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" width="900" height="520" role="img" aria-label="Each role's run reads the public skill's base prompts and the private data repo's overlays, then pushes its results to the data repo. The loop proposes skill changes as patches that only you apply. Its fixes land in global files when a fault shows up in several repos, and in that repo's own layer when it is about one codebase.">
   <style>
-    text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #f0f6fc; }
-    .muted { fill: #9198a1; }
-    .title { font-size: 15px; font-weight: 600; }
-    .small { font-size: 12px; }
-    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; fill: #f0f6fc; }
-    .label { font-size: 12px; fill: #4493f8; }
-    .box { fill: #151b23; stroke: #3d444d; stroke-width: 1.2; }
-    .run { fill: #0d1117; stroke: #4493f8; stroke-width: 1.4; }
-    .flow { fill: none; stroke: #4493f8; stroke-width: 1.8; }
-    .flow-dash { fill: none; stroke: #4493f8; stroke-width: 1.6; stroke-dasharray: 5 4; }
-    .head-acc { fill: #4493f8; }
+    text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 12px; fill: #2b2440; }
+    .panel { fill: #fff8ec; stroke: #2b2440; }
+    .m { fill: #5c5470; }
+    .ink { fill: #2b2440; }
+    .inks { stroke: #2b2440; fill: none; }
+    .white { fill: #ffffff; }
+    .sky { fill: #bfe0ff; }
+    .mint { fill: #b9f2d6; }
+    .butter { fill: #fff0a8; }
+    .lilac { fill: #dccbff; }
+    .peach { fill: #ffd0b0; }
+    .aqua { fill: #c8f4f0; }
+    .pink { fill: #ffb3d1; }
+    .o { stroke: #2b2440; stroke-width: 2; }
+    .os { stroke: #d6337f; fill: none; stroke-width: 2; stroke-dasharray: 6 4; }
+    .of { fill: #d6337f; }
+    .line { stroke-width: 2; }
+    .b { font-weight: 600; }
+    .h { font-size: 15px; font-weight: 700; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .mid { text-anchor: middle; }
   </style>
   <defs>
-    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
-      <path d="M0 0 L10 5 L0 10 z" class="head-acc"/>
-    </marker>
+    <marker id="hi" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" refX="10" refY="5" orient="auto"><path class="ink" d="M0,0 L10.500,5 L0,10 z"/></marker>
+    <marker id="ho" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" refX="10" refY="5" orient="auto"><path class="of" d="M0,0 L10.500,5 L0,10 z"/></marker>
+    <pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle class="ink" cx="3" cy="3" r="1.800"/></pattern>
   </defs>
 
+  <!-- panel -->
+  <rect class="panel" x="2" y="2" width="896" height="516" rx="22" stroke-width="2.500"/>
+
+  <!-- decorations, kept clear of every label -->
+  <path class="butter o" d="M44,322 L70,274 L96,322 z"/>
+  <rect x="120" y="276" width="72" height="36" fill="url(#dots)"/>
+  <circle class="pink o" cx="222" cy="296" r="13"/>
+  <path class="inks" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M680,300 q10,-16 20,0 t20,0 t20,0 t20,0 t20,0"/>
+  <circle class="mint o" cx="832" cy="298" r="13"/>
+  <path class="peach o" d="M44,470 a26,26 0 0 1 52,0 z"/>
+  <rect x="48" y="372" width="48" height="48" fill="url(#dots)"/>
+  <path class="lilac o" d="M806,372 h30 v30 h-30 z" transform="rotate(14 821 387)"/>
+  <path class="aqua o" d="M804,440 L838,440 L821,470 z"/>
+
+  <!-- offset shadows -->
+  <rect class="ink" x="40" y="88" width="250" height="160" rx="10"/>
+  <rect class="ink" x="618" y="88" width="250" height="160" rx="10"/>
+  <rect class="ink" x="354" y="104" width="200" height="132" rx="10"/>
+  <rect class="ink" x="134" y="352" width="300" height="130" rx="10"/>
+  <rect class="ink" x="474" y="352" width="300" height="130" rx="10"/>
+
+  <!-- proposals: data repo to skill, owner only -->
+  <path class="os" d="M739,84 V56 Q739,48 731,48 H169 Q161,48 161,56 V83" marker-end="url(#ho)"/>
+  <rect class="ink" x="293" y="38" width="320" height="26" rx="13"/>
+  <rect class="pink o" x="290" y="35" width="320" height="26" rx="13" stroke-width="1.500"/>
+  <text class="b mid" x="450" y="52">proposal patches · only you apply and push them</text>
+
   <!-- public skill -->
-  <rect x="30" y="60" width="260" height="160" rx="10" class="box"/>
-  <text x="50" y="90" class="title">Public skill</text>
-  <text x="50" y="108" class="small muted">same for everyone</text>
-  <text x="50" y="136" class="mono">roles/  4 role prompts</text>
-  <text x="50" y="158" class="mono">taxonomy.md</text>
-  <text x="50" y="180" class="mono">scripts/retro.py</text>
-  <text x="50" y="202" class="mono">templates/</text>
+  <rect class="sky o" x="36" y="84" width="250" height="160" rx="10"/>
+  <text class="h" x="56" y="114">Public skill</text>
+  <text class="m" x="56" y="132">same for everyone</text>
+  <text class="code" x="56" y="160">roles/  4 role prompts</text>
+  <text class="code" x="56" y="182">taxonomy.md</text>
+  <text class="code" x="56" y="204">scripts/retro.py</text>
+  <text class="code" x="56" y="226">templates/</text>
 
   <!-- private data repo -->
-  <rect x="610" y="60" width="260" height="160" rx="10" class="box"/>
-  <text x="630" y="90" class="title">Private data repo</text>
-  <text x="630" y="108" class="small muted">yours, synced on every run</text>
-  <text x="630" y="136" class="mono">config.json  local/ overlays</text>
-  <text x="630" y="158" class="mono">data/faults  data/metrics</text>
-  <text x="630" y="180" class="mono">data/changes  reports/</text>
-  <text x="630" y="202" class="mono">mirror/  proposals/</text>
+  <rect class="mint o" x="614" y="84" width="250" height="160" rx="10"/>
+  <text class="h" x="634" y="114">Private data repo</text>
+  <text class="m" x="634" y="132">yours, synced on every run</text>
+  <text class="code" x="634" y="160">config.json  local/ overlays</text>
+  <text class="code" x="634" y="182">data/faults  data/metrics</text>
+  <text class="code" x="634" y="204">data/changes  reports/</text>
+  <text class="code" x="634" y="226">mirror/  proposals/</text>
 
   <!-- a run -->
-  <rect x="350" y="80" width="200" height="120" rx="10" class="run"/>
-  <text x="450" y="106" text-anchor="middle" class="title">A role's run</text>
-  <text x="370" y="130" class="small">1  sync: pull</text>
-  <text x="370" y="150" class="small">2  prompt = base + overlay</text>
-  <text x="370" y="170" class="small">3  review, fix or judge</text>
-  <text x="370" y="190" class="small">4  sync: push</text>
+  <rect class="butter o" x="350" y="100" width="200" height="132" rx="10"/>
+  <text class="h mid" x="450" y="128">A role's run</text>
+  <circle class="ink" cx="376" cy="150" r="8"/>
+  <text class="white b mid" x="376" y="154">1</text>
+  <text x="392" y="154">sync: pull</text>
+  <circle class="ink" cx="376" cy="172" r="8"/>
+  <text class="white b mid" x="376" y="176">2</text>
+  <text x="392" y="176">prompt = base + overlay</text>
+  <circle class="ink" cx="376" cy="194" r="8"/>
+  <text class="white b mid" x="376" y="198">3</text>
+  <text x="392" y="198">review, fix or judge</text>
+  <circle class="ink" cx="376" cy="216" r="8"/>
+  <text class="white b mid" x="376" y="220">4</text>
+  <text x="392" y="220">sync: push</text>
 
-  <path d="M 290 120 H 346" class="flow" marker-end="url(#a)"/>
-  <text x="318" y="112" text-anchor="middle" class="label">base</text>
+  <line class="inks line" x1="290" y1="146" x2="349" y2="146" marker-end="url(#hi)"/>
+  <text class="b mid" x="319" y="137">base</text>
 
-  <path d="M 610 115 H 554" class="flow" marker-end="url(#a)"/>
-  <text x="582" y="107" text-anchor="middle" class="label">overlays</text>
-  <path d="M 550 165 H 606" class="flow" marker-end="url(#a)"/>
-  <text x="578" y="183" text-anchor="middle" class="label">results</text>
-
-  <!-- proposals: data -> skill, owner only -->
-  <path d="M 740 60 V 30 H 160 V 56" class="flow-dash" marker-end="url(#a)"/>
-  <text x="450" y="22" text-anchor="middle" class="label">proposal patches · only you apply and push them</text>
+  <line class="inks line" x1="614" y1="146" x2="555" y2="146" marker-end="url(#hi)"/>
+  <text class="b mid" x="585" y="137">overlays</text>
+  <line class="inks line" x1="554" y1="194" x2="613" y2="194" marker-end="url(#hi)"/>
+  <text class="b mid" x="584" y="212">results</text>
 
   <!-- where fixes land -->
-  <path d="M 450 200 V 266" class="flow"/>
-  <text x="462" y="240" class="label">the fixer's changes</text>
-  <path d="M 450 266 H 280 V 306" class="flow" marker-end="url(#a)"/>
-  <path d="M 450 266 H 620 V 306" class="flow" marker-end="url(#a)"/>
+  <path class="inks line" d="M450,236 V300"/>
+  <text class="b" x="462" y="274">the fixer's changes</text>
+  <path class="inks line" d="M450,300 H288 Q280,300 280,308 V347" marker-end="url(#hi)"/>
+  <path class="inks line" d="M450,300 H612 Q620,300 620,308 V347" marker-end="url(#hi)"/>
 
-  <rect x="130" y="310" width="300" height="130" rx="10" class="box"/>
-  <text x="150" y="340" class="title">Seen in several repos</text>
-  <text x="150" y="358" class="small muted">or about how you work</text>
-  <text x="150" y="386" class="small">global personal files:</text>
-  <text x="150" y="406" class="mono">~/.claude/CLAUDE.md, skills,</text>
-  <text x="150" y="424" class="mono">settings, ~/.codex/AGENTS.md</text>
+  <rect class="lilac o" x="130" y="348" width="300" height="130" rx="10"/>
+  <text class="h" x="150" y="378">Seen in several repos</text>
+  <text class="m" x="150" y="396">or about how you work</text>
+  <text x="150" y="424">global personal files:</text>
+  <text class="code" x="150" y="444">~/.claude/CLAUDE.md, skills,</text>
+  <text class="code" x="150" y="462">settings, ~/.codex/AGENTS.md</text>
 
-  <rect x="470" y="310" width="300" height="130" rx="10" class="box"/>
-  <text x="490" y="340" class="title">About one codebase</text>
-  <text x="490" y="358" class="small muted">its commands, layout, conventions</text>
-  <text x="490" y="386" class="small">that repo's own layer:</text>
-  <text x="490" y="406" class="small">its agent memory directory, or</text>
-  <text x="490" y="424" class="small">a PR to its instructions you review</text>
+  <rect class="peach o" x="470" y="348" width="300" height="130" rx="10"/>
+  <text class="h" x="490" y="378">About one codebase</text>
+  <text class="m" x="490" y="396">its commands, layout, conventions</text>
+  <text x="490" y="424">that repo's own layer:</text>
+  <text x="490" y="444">its agent memory directory, or</text>
+  <text x="490" y="462">a PR to its instructions you review</text>
 </svg>
