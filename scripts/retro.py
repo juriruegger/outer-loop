@@ -6,7 +6,8 @@ A unit of review is a merged PR, a closed PR, or a T3 worktree thread with no PR
 Its key is the PR number (prefixed with the repo's key_prefix for every repo but the first one) or
 t-<thread id prefix>.
 
-The data lives in a separate local git repo that is never pushed: $OUTER_LOOP_DATA, default ~/agent-retro.
+The data lives in $OUTER_LOOP_DATA (default ~/agent-retro), a git repo this tool reads and commits: rule
+history, change patches and undo all come from it. Where it lives and whether it is backed up is the owner's call.
 
 Subcommands:
   init                 create the data directory from the templates
@@ -20,7 +21,7 @@ Subcommands:
   stats                weekly table of metrics and fault rates
   trend TAG --split D  rate of one tag before and after a date, with the models on each side
   cost [KEY TOK MS]    record or summarise what the retro agents cost
-  snapshot -m MSG      copy personal agent files into mirror/ and commit them with any local loop file edits
+  snapshot -m MSG      copy personal agent files into mirror/ and commit everything changed in the data directory
   reverts              find merged reverts of the owner's PRs; list units whose retro must explain one
   record ID            after a fixer or audit change: save its revert patch, log it in CHANGELOG.md, commit
   revert ID            undo a recorded change (personal and local loop files); prints the steps for a repo PR
@@ -1457,13 +1458,13 @@ def copy_mirror():
 
 
 def cmd_snapshot(args):
-    # Local loop files go in too: a later `record` must hold only the change it records, not edits made by hand.
+    # Everything goes in, local loop files too: a later `record` must hold only the change it records, not
+    # edits made by hand. The roles commit only through here, so their prompts need no git steps.
     copy_mirror()
-    paths = ["mirror", *loop_files()]
-    subprocess.run(["git", "-C", ROOT, "add", "-A", *paths], check=True)
-    changed = subprocess.run(["git", "-C", ROOT, "diff", "--cached", "--quiet", "--", *paths]).returncode != 0
+    subprocess.run(["git", "-C", ROOT, "add", "-A"], check=True)
+    changed = subprocess.run(["git", "-C", ROOT, "diff", "--cached", "--quiet"]).returncode != 0
     if changed:
-        subprocess.run(["git", "-C", ROOT, "commit", "-q", "-m", args.message, "--", *paths], check=True)
+        subprocess.run(["git", "-C", ROOT, "commit", "-q", "-m", args.message], check=True)
         print("snapshot committed")
     else:
         print("no changes")
@@ -1795,7 +1796,7 @@ def cmd_init(args):
     os.chmod(f"{ROOT}/bin/retro.py", 0o755)
     if not os.path.isdir(f"{ROOT}/.git"):
         run("git", "init", "-q", "-b", "main", ROOT)
-    print(f"data directory ready at {ROOT}; fill in config.json and commit it; never push it anywhere public")
+    print(f"data directory ready at {ROOT}; fill in config.json")
 
 
 def main():

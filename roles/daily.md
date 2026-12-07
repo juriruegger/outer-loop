@@ -58,8 +58,7 @@ Reverted units not reviewed yet need nothing extra; their normal retro covers th
 
 ## 6. Finish
 
-1. `git -C {{data}} add data state && git -C {{data}} commit -m "retro: <keys>"` (skip when
-   nothing changed).
+1. `{{retro}} snapshot -m "retro: <keys>"`.
 2. Reply with a short report: units reviewed, faults by category, each high-severity fault,
    each of {{owner}}'s `retro:` flags and each revert in one line, any unit that failed, the
    output of `{{retro}} cost`, and how many units are still pending.

@@ -92,6 +92,5 @@ If this audit itself should work differently, say so in the report for {{owner}}
 1. Write `reports/monthly/<YYYY-MM>.md`: overall trend, each verdict with one line of
    evidence, retro accuracy, edits to the fixer or the retro, open proposals, and
    proposals for {{owner}}.
-2. `{{retro}} snapshot -m "audit <YYYY-MM>"`, then `git -C {{data}} add -A && git -C {{data}}
-   commit -m "audit <YYYY-MM>"`.
+2. `{{retro}} snapshot -m "audit <YYYY-MM>"`.
 3. Reply with the report.

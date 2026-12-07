@@ -206,9 +206,7 @@ file by hand.
 
 ## 6. Finish
 
-1. `{{retro}} snapshot -m "weekly fix <date>: <change ids>"` so the personal-file diffs land
-   in git next to the change records.
-2. Write `reports/weekly/<date>.md`:
+1. Write `reports/weekly/<date>.md`:
    - the week's numbers (from `stats`);
    - the tags you picked and why, with the scope you chose, and the ones you skipped and why;
    - each change with its kind, scope and PR or proposal;
@@ -221,6 +219,5 @@ file by hand.
      ago>`, with the line "Mark a wrong one with `{{retro}} label <id> wrong <why>`, or tell
      any agent to.";
    - proposals that need {{owner}}'s decision.
-3. `git -C {{data}} add -A data reports local proposals CHANGELOG.md && git -C {{data}} commit
-   -m "weekly fix <date>"`.
-4. Reply with that report.
+2. `{{retro}} snapshot -m "weekly fix <date>: <change ids>"`.
+3. Reply with that report.

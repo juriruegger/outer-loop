@@ -11,8 +11,8 @@ and tools the agents read so those faults stop, and later judges whether each ch
 
 Two places hold it:
 - **this skill** (public): the role prompts in `roles/`, the taxonomy, and `scripts/retro.py`;
-- **the data directory** (`$OUTER_LOOP_DATA`, default `~/agent-retro`): a local git repo,
-  never pushed, with `config.json`, the owner's overlays in `local/`, faults, metrics,
+- **the data directory** (`$OUTER_LOOP_DATA`, default `~/agent-retro`): a git repo that
+  `retro.py` reads and commits, with `config.json`, the owner's overlays in `local/`, faults, metrics,
   change records, reports, and a mirror of the personal agent files. One directory serves
   every repo the owner works in.
 

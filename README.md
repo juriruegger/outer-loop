@@ -43,7 +43,7 @@ wrong and it drops out of every count. Every change can be undone with one comma
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/layout-dark.svg">
-    <img src="docs/layout-light.svg" width="860" alt="Each role's run reads the public skill's base prompts and the overlays in your local data folder, then commits its results there. Skill changes are proposal patches only you apply. Fixes land in global files when a fault shows up in several repos, and in that repo's own layer when it is about one codebase.">
+    <img src="docs/layout-light.svg" width="860" alt="Each role's run reads the public skill's base prompts and the overlays in your data folder, then commits its results there. Skill changes are proposal patches only you apply. Fixes land in global files when a fault shows up in several repos, and in that repo's own layer when it is about one codebase.">
   </picture>
 </p>
 
@@ -51,9 +51,10 @@ wrong and it drops out of every count. Every change can be undone with one comma
   taxonomy, and `retro.py`, which finds transcripts, measures them, and keeps the records.
 - **Your data folder** holds the rest: your config, your **overlays** on the prompts
   (patterns you want watched, your repos' rules), every fault, change record, report, and a
-  mirror of your agent instruction files so their history is versioned. It is a local git
-  repo on the machine where your agents run, and it is never pushed: it holds faults drawn
-  from your transcripts. One folder serves every repo you work in.
+  mirror of your agent instruction files so their history is versioned. It is a git repo
+  because `retro.py` reads its history: which rules an agent had when it worked, each
+  change's patch, and undo. Where it lives and whether you back it up is up to you; it
+  holds excerpts of your transcripts. One folder serves every repo you work in.
 - `retro.py prompt <role>` prints a role's prompt: the base with your overlay applied. An
   overlay section with the same `## ` heading replaces the base section; an empty one
   removes it.
@@ -87,7 +88,7 @@ python3 ~/.claude/skills/outer-loop/scripts/retro.py init
 
 Then fill in `~/agent-retro/config.json`: your name and GitHub login, your repos (slug,
 checkout, agent memory directory, instruction files), the personal files to mirror, and
-`public_denylist`, and commit it. Keep `~/agent-retro` local: don't push it anywhere.
+`public_denylist`.
 
 Schedule the three roles with whatever runs agents unattended (cron with `claude -p`,
 Claude Code's `/schedule`, T3 scheduled tasks):

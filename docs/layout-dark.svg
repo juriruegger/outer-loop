@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" width="900" height="520" role="img" aria-label="Each role's run reads the public skill's base prompts and the overlays in your local data folder, then commits its results there. The loop proposes skill changes as patches that only you apply. Its fixes land in global files when a fault shows up in several repos, and in that repo's own layer when it is about one codebase.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" width="900" height="520" role="img" aria-label="Each role's run reads the public skill's base prompts and the overlays in your data folder, then commits its results there. The loop proposes skill changes as patches that only you apply. Its fixes land in global files when a fault shows up in several repos, and in that repo's own layer when it is about one codebase.">
   <style>
     text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 12px; fill: #2b2440; }
     .panel { fill: #fff8ec; stroke: #2b2440; }
@@ -64,10 +64,10 @@
   <text class="code" x="56" y="204">scripts/retro.py</text>
   <text class="code" x="56" y="226">templates/</text>
 
-  <!-- local data folder -->
+  <!-- data folder -->
   <rect class="mint o" x="614" y="84" width="250" height="160" rx="10"/>
   <text class="h" x="634" y="114">Your data folder</text>
-  <text class="m" x="634" y="132">local git, never pushed</text>
+  <text class="m" x="634" y="132">a git repo the tool keeps</text>
   <text class="code" x="634" y="160">config.json  local/ overlays</text>
   <text class="code" x="634" y="182">data/faults  data/metrics</text>
   <text class="code" x="634" y="204">data/changes  reports/</text>
