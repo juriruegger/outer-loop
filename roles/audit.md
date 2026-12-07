@@ -34,9 +34,7 @@ many changes {{owner}} rejected, and why, is evidence about the weekly fixer too
    `insufficient-data` when it overlaps.
 3. Check the scope: a repo-scoped change whose tag then showed up in another repo was
    scoped too narrowly; a global rule that only ever mattered in one repo costs every
-   other repo's agents. Say so in the verdict and fix it as a new change. `{{retro}}
-   guides` lists every guide with the repo it belongs to and whether the cloud copy holds
-   it; a line marked "loads in every repo" is a guide of one repo in a global place.
+   other repo's agents. Say so in the verdict and fix it as a new change.
 4. Verdict:
    - `helped`: the rate fell clearly (roughly half or better) and the transcripts show
      the change at work.

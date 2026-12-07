@@ -71,30 +71,6 @@ codebase is fixed in that repo's own layer: its agent memory directory, or a PR 
 instructions that you review. The fixer never merges. `retro.py tags` shows which repos each
 fault was seen in.
 
-A guide's place is its mark. What sits in a repo's memory directory or checkout belongs to
-that repo and loads only there; everything else loads in every repo. `retro.py guides`
-lists every guide with the repo it belongs to, and `retro.py record` refuses a change that
-is scoped to one repo but edits a file every repo loads. A guide for one repo that has to
-live in a global place (a personal skill, say) is named under `guides.scopes` in your
-config, so the listing and the weekly report keep showing it as "loads in every repo".
-
-### Cloud sessions
-
-A Claude Code cloud session starts from a fresh clone. It loads what is committed to the
-repo and nothing from your machine: no `~/.claude/CLAUDE.md`, no memory. Repo PRs reach it
-by themselves. For the rest, `retro.py cloud-script` writes `cloud/setup.sh` in your data
-repo, and you paste that into the cloud environment's setup script. It installs:
-
-- your global instruction file, without the sections you list in
-  `guides.cloud.skip_sections` (rules about your machine and its tools);
-- for each repo, the memory notes you name in `guides.cloud.notes`, kept outside the
-  loaded file. The loaded file holds one pointer line per repo, so an agent reads only the
-  notes of the repo it is in.
-
-The weekly fixer regenerates the script and tells you when it changed. Until you paste it,
-cloud sessions keep the old copy; `cat ~/.claude/outer-loop/VERSION` in a session shows
-which one it has. Tools, hooks and personal skills do not travel this way.
-
 ## Setup
 
 Needs Python 3.10+, `git`, the GitHub CLI (`gh`), and Claude Code. It reads Claude Code
@@ -136,8 +112,6 @@ $R tags --repo you/project            # root causes, cost, and where they were s
 $R trend <tag> --split 2026-12-01     # a tag's rate before and after a date
 $R revert <change id> --check         # then without --check to undo a change
 $R apply-proposal <id>                # take a skill change the loop proposed
-$R guides                             # every guide, the repo it belongs to, and whether the cloud gets it
-$R cloud-script                       # rewrite cloud/setup.sh for your cloud environment
 ```
 
 `CHANGELOG.md` in your data repo lists every change the loop made, with its files, so you
@@ -146,10 +120,7 @@ can find what to undo.
 ## Limits
 
 - Transcripts stay on the machine that wrote them; run the scheduled roles where your
-  agents work. Cloud sessions get your guides but are not reviewed: their transcripts never
-  reach the loop.
-- The cloud copy is one-way and manual: it is as old as your last paste, and a setup script
-  holds at most 64 KB, so only chosen notes fit.
+  agents work.
 - Token cost is compared in input-token equivalents (cache read 0.1, cache write 1.25,
   output 5), the same for every model. That compares effort, not dollars.
 - A before/after drop is only evidence when the situation came up again on the after

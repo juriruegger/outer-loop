@@ -28,19 +28,13 @@ Subcommands:
   propose ID FILE...   save the edits to those skill files as proposals/ID.patch and restore the files
   apply-proposal ID    owner only: apply a proposal to the skill checkout and commit it (never pushes)
   check-public         fail when a tracked file of the skill holds a term from the config's public_denylist
-  guides               list the personal guides with the repo each belongs to and whether the cloud copy holds it
-  cloud-script         write cloud/setup.sh, which installs the guides in a Claude Code cloud environment
 """
 
 import argparse
-import base64
 import fcntl
 import collections
 import datetime as dt
-import fnmatch
 import glob
-import gzip
-import hashlib
 import io
 import json
 import os
@@ -50,9 +44,8 @@ import sqlite3
 import statistics
 import subprocess
 import sys
-import tarfile
 
-SKILL =os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SKILL = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HOME = os.path.expanduser("~")
 ROOT = os.path.abspath(os.path.expanduser(os.environ.get("OUTER_LOOP_DATA", "~/agent-retro")))
 T3_DB = f"{HOME}/.t3/userdata/statev2.sqlite"
@@ -1561,7 +1554,6 @@ def cmd_record(args):
     proposal = "" if unset(meta.get("proposal")) else meta["proposal"]
     if proposal and not os.path.exists(f"{ROOT}/{proposal}"):
         sys.exit(f"the record names {proposal}, which does not exist; run `propose {cid}` first")
-    check_scope(meta)
     copy_mirror()
     git("add", "-A", "mirror", *loop_files())
     patch, files = staged_patch()
@@ -1648,244 +1640,9 @@ def cmd_revert(args):
     git("commit", "-q", "-m", f"revert {cid}", "--", *paths)
 
 
-# ---------------------------------------------------------------- guides: whose they are, and the cloud copy
-
-GUIDES = CONFIG.get("guides") or {}
-CLOUD = GUIDES.get("cloud")
-CLOUD_SCRIPT = f"{ROOT}/cloud/setup.sh"
-CLOUD_LIMIT = 64 * 1024
-ALL_REPOS = "all-repos"
-BLOCK_START, BLOCK_END = "<!-- outer-loop:start", "<!-- outer-loop:end -->"
-
-
-def tilde(path):
-    full = os.path.abspath(os.path.expanduser(path))
-    return "~/" + os.path.relpath(full, HOME) if full.startswith(HOME + os.sep) else full
-
-
-def under(path, parent):
-    path, parent = (os.path.abspath(os.path.expanduser(p)) for p in (path, parent))
-    return path == parent or path.startswith(parent + os.sep)
-
-
-def marked_repo(path):
-    """The repo that `guides.scopes` in the config gives a path that sits in a place every repo loads."""
-    marks = sorted((GUIDES.get("scopes") or {}).items(), key=lambda kv: -len(kv[0]))
-    slug = next((slug for marked, slug in marks if under(path, marked)), None)
-    return (repo_by_slug(slug) or {"slug": slug})["slug"] if slug else None
-
-
-def guide_scope(path):
-    """The repo a guide belongs to, or all-repos. Its place decides: a repo's memory directory or checkout is
-    that repo's, everything else loads in every repo unless `guides.scopes` marks it as one repo's."""
-    for r in REPOS:
-        if any(p and under(path, p) for p in (r.get("memory"), r.get("checkout"))):
-            return r["slug"]
-    return marked_repo(path) or ALL_REPOS
-
-
-def note_patterns(repo):
-    notes = (CLOUD or {}).get("notes") or {}
-    return next((pats for slug, pats in notes.items() if canonical(slug) == repo["slug"].lower()), [])
-
-
-def cloud_note(path):
-    """Whether a file is a memory note that the cloud copy holds."""
-    repo = next((r for r in REPOS if r.get("memory") and under(path, r["memory"])), None)
-    return bool(repo) and any(fnmatch.fnmatch(os.path.basename(path), p) for p in note_patterns(repo))
-
-
-def check_scope(meta):
-    """Refuse a change record whose scope is missing, or that names one repo and edits a file every repo
-    loads. With a cloud copy configured, the record must also say whether the change belongs in it."""
-    scope = meta.get("scope", "")
-    if unset(scope) or "|" in scope:
-        sys.exit(f"the record has no `scope:`; write {ALL_REPOS} or the slug of the one repo the change is for")
-    repo = None if scope == ALL_REPOS else repo_by_slug(scope)
-    if scope != ALL_REPOS and not repo:
-        sys.exit(f"scope `{scope}` is neither {ALL_REPOS} nor a repo in config.json")
-    files = [f.strip() for f in meta.get("files", "").strip("[]").split(",")]
-    files = [f for f in files if f.startswith(("~", "/")) and not under(f, ROOT) and not under(f, SKILL)]
-    for f in files:
-        owner = guide_scope(f)
-        if repo and owner == ALL_REPOS:
-            sys.exit(f"{f} loads in every repo, but the record's scope is {repo['slug']}. Put the guide in that "
-                     "repo's memory directory or a PR to the repo. When it has to stay where it is, add its "
-                     "path under `guides.scopes` in config.json and say so in the report.")
-        if repo and owner != repo["slug"]:
-            sys.exit(f"{f} belongs to {owner}, but the record's scope is {repo['slug']}")
-        if not repo and owner != ALL_REPOS:
-            print(f"note: {f} loads only in {owner}, and the record's scope is {ALL_REPOS}")
-    if CLOUD is None:
-        return
-    cloud = meta.get("cloud", "")
-    if cloud not in ("yes", "no"):
-        sys.exit("the record has no `cloud: yes` or `cloud: no`: does the change also apply in a cloud session?")
-    for f in files:
-        if repo and under(f, repo.get("memory") or os.devnull) and (cloud == "yes") != cloud_note(f):
-            sys.exit(f"the record says cloud: {cloud}, but `guides.cloud.notes` in config.json "
-                     f"{'holds' if cloud == 'no' else 'does not hold'} {os.path.basename(f)}")
-
-
-def cloud_instructions():
-    """(text, kept headings, skipped headings) of the global instruction file without its local-only sections."""
-    src = os.path.expanduser(CLOUD.get("instructions", "~/.claude/CLAUDE.md"))
-    if not os.path.isfile(src):
-        return "", [], []
-    pre, secs = sections(open(src).read())
-    skip = {s.strip().lower() for s in CLOUD.get("skip_sections", [])}
-    names = [h[3:].strip() for h, _ in secs]
-    kept = [n for n in names if n.lower() not in skip]
-    text = pre + "".join(h + b for h, b in secs if h[3:].strip().lower() not in skip)
-    return text, kept, [n for n in names if n not in kept]
-
-
-def cloud_notes(repo):
-    """{file name: text} of the repo's memory notes the config sends to the cloud, with an INDEX.md that
-    keeps each note's pointer line from MEMORY.md."""
-    mem, pats = repo.get("memory"), note_patterns(repo)
-    if not mem or not pats or not os.path.isdir(os.path.expanduser(mem)):
-        return {}
-    mem = os.path.expanduser(mem)
-    names = sorted(n for n in os.listdir(mem) if n.endswith(".md") and n != "MEMORY.md"
-                   and any(fnmatch.fnmatch(n, p) for p in pats))
-    index = open(f"{mem}/MEMORY.md").read().splitlines() if os.path.exists(f"{mem}/MEMORY.md") else []
-    lines = []
-    for n in names:
-        pointer = next((line for line in index if f"]({n})" in line), None)
-        lines.append(pointer or f"- [{n[:-3]}]({n}) — {front_matter(f'{mem}/{n}').get('description', '')}")
-    files = {n: open(f"{mem}/{n}").read() for n in names}
-    if files:
-        files["INDEX.md"] = (f"# Notes for {repo['slug']}\n\nOne line per note. The files are in this directory; "
-                             "read the ones that match your task.\n\n" + "\n".join(lines) + "\n")
-    return files
-
-
-def cloud_payload():
-    """({path: text} to install under ~/.claude/outer-loop, version, summary)."""
-    text, kept, skipped = cloud_instructions()
-    files, pointers, count = {}, [], 0
-    for r in REPOS:
-        notes = cloud_notes(r)
-        if not notes:
-            continue
-        count += len(notes) - 1
-        files.update({f"repos/{r['slug']}/{n}": t for n, t in notes.items()})
-        also = ", ".join(f"`{a}`" for a in r.get("aliases", []))
-        pointers.append(f"- `{r['slug']}`" + (f" (also named {also})" if also else "")
-                        + f": `~/.claude/outer-loop/repos/{r['slug']}/INDEX.md`")
-    if pointers:
-        text = text.rstrip("\n") + (
-            "\n\n## Notes for one repository\n\nThese notes each apply in one repository only. Before you start "
-            "work, find the repository you are in (`git remote get-url origin`) and read its index below, then "
-            "the notes it lists that match your task. Never read another repository's notes.\n\n"
-            + "\n".join(pointers) + "\n")
-    digest = hashlib.sha256()
-    for name in sorted(files) + ["guides.md"]:
-        digest.update(f"{name}\0{files.get(name, text)}\0".encode())
-    version = digest.hexdigest()[:12]
-    files["guides.md"] = f"{BLOCK_START} {version} -->\n{text.rstrip()}\n{BLOCK_END}\n"
-    files["VERSION"] = version + "\n"
-    return files, version, f"{len(kept)} sections ({len(skipped)} left out as local), {count} repo notes"
-
-
-CLOUD_TEMPLATE = """#!/bin/bash
-# Personal agent guides for Claude Code cloud sessions, version {version}.
-# Generated by the outer-loop skill (`retro.py cloud-script`). Never edit it: regenerate it.
-# Paste it into the cloud environment's setup script, after anything that script already holds.
-outer_loop_guides() {{
-  local home="${{HOME:-/root}}"
-  local dir="$home/.claude/outer-loop" file="$home/.claude/CLAUDE.md"
-  rm -rf "$dir" && mkdir -p "$dir" || return 1
-  base64 -d <<'OUTER_LOOP_PAYLOAD' | tar -xzf - -C "$dir" || return 1
-{payload}
-OUTER_LOOP_PAYLOAD
-  if [ -f "$file" ]; then
-    awk '/^{start}/{{skip=1}} !skip{{print}} /^{end}$/{{skip=0}}' "$file" >"$file.new" || return 1
-  else
-    : >"$file.new"
-  fi
-  cat "$dir/guides.md" >>"$file.new" && mv "$file.new" "$file" || return 1
-  echo "outer-loop guides {version} installed in $file"
-}}
-outer_loop_guides || echo "outer-loop guides: install failed, the session starts without them" >&2
-"""
-
-
-def cloud_script():
-    files, version, summary = cloud_payload()
-    raw = io.BytesIO()
-    with gzip.GzipFile(fileobj=raw, mode="wb", mtime=0) as gz, tarfile.open(fileobj=gz, mode="w") as tar:
-        for name in sorted(files):
-            data = files[name].encode()
-            info = tarfile.TarInfo(name)
-            info.size, info.mode = len(data), 0o644
-            tar.addfile(info, io.BytesIO(data))
-    payload = base64.encodebytes(raw.getvalue()).decode().rstrip("\n")
-    return CLOUD_TEMPLATE.format(version=version, payload=payload, start=BLOCK_START, end=BLOCK_END), version, summary
-
-
-def cmd_cloud_script(args):
-    """Write cloud/setup.sh from the live guides. With --check, only say whether the saved one is current."""
-    if CLOUD is None:
-        print("no `guides.cloud` in config.json: no cloud copy is kept")
-        return
-    script, version, summary = cloud_script()
-    size = len(script.encode())
-    if size > CLOUD_LIMIT:
-        sys.exit(f"the cloud script would be {size:,} bytes; a cloud setup script holds at most {CLOUD_LIMIT:,}. "
-                 "Send fewer notes (`guides.cloud.notes`) or leave out more sections (`guides.cloud.skip_sections`).")
-    saved = open(CLOUD_SCRIPT).read() if os.path.exists(CLOUD_SCRIPT) else None
-    if saved == script:
-        print(f"cloud/setup.sh is current: version {version}, {summary}, {size:,} bytes")
-        return
-    if args.check:
-        sys.exit(f"cloud/setup.sh is out of date: the guides are now version {version} ({summary})")
-    os.makedirs(os.path.dirname(CLOUD_SCRIPT), exist_ok=True)
-    open(CLOUD_SCRIPT, "w").write(script)
-    print(f"wrote cloud/setup.sh: version {version}, {summary}, {size:,} bytes.\n"
-          f"{OWNER} has to paste it into the cloud environment's setup script; until then cloud sessions keep "
-          "the old guides. `cat ~/.claude/outer-loop/VERSION` in a cloud session shows what it runs with.")
-
-
-def cmd_guides(args):
-    """One line per personal guide: the repo it belongs to, whether the cloud copy holds it, and a mark on
-    a guide of one repo that sits where every repo loads it."""
-    rows = []
-
-    def row(path, cloud, label=None):
-        scope = guide_scope(path)
-        misplaced = scope != ALL_REPOS and marked_repo(path) == scope
-        rows.append((scope, cloud, label or tilde(path), "loads in every repo" if misplaced else ""))
-
-    instructions = os.path.expanduser((CLOUD or {}).get("instructions", "~/.claude/CLAUDE.md"))
-    paths = [os.path.expanduser(p) for p in CONFIG.get("snapshot_paths", [])]
-    paths += [os.path.expanduser(r["memory"]) for r in REPOS if r.get("memory")]
-    for p in dict.fromkeys(paths):
-        repo = next((r for r in REPOS if r.get("memory") and under(p, r["memory"])), None)
-        if repo:
-            notes = [n for n in os.listdir(p) if n.endswith(".md") and n != "MEMORY.md"] if os.path.isdir(p) else []
-            sent = sum(cloud_note(f"{p}/{n}") for n in notes) if CLOUD is not None else 0
-            row(p, f"{sent} of {len(notes)}", f"{tilde(p)}/ ({len(notes)} notes)")
-        elif p == instructions and CLOUD is not None and os.path.isfile(p):
-            _, kept, skipped = cloud_instructions()
-            for h in kept + skipped:
-                row(p, "yes" if h in kept else "no", f"{tilde(p)} § {h}")
-        elif os.path.isdir(p):
-            for n in sorted(os.listdir(p)):
-                if not n.startswith(".") and os.path.abspath(f"{p}/{n}") != SKILL:
-                    row(f"{p}/{n}", "no")
-        elif os.path.exists(p):
-            row(p, "no")
-    width = [max([len(r[i]) for r in rows] + [len(h)]) for i, h in enumerate(("belongs to", "cloud"))]
-    print(f"{'belongs to':<{width[0]}}  {'cloud':<{width[1]}}  guide")
-    for scope, cloud, label, flag in rows:
-        print(f"{scope:<{width[0]}}  {cloud:<{width[1]}}  {label}" + (f"   ! {flag}" if flag else ""))
-
-
 # ---------------------------------------------------------------- prompts, sync, proposals
 
-ROLES =("daily", "unit-retro", "weekly-fix", "audit", "taxonomy")
+ROLES = ("daily", "unit-retro", "weekly-fix", "audit", "taxonomy")
 
 
 def sections(text):
@@ -2078,10 +1835,6 @@ def main():
     p.add_argument("id")
     p.set_defaults(fn=cmd_apply_proposal)
     sub.add_parser("check-public").set_defaults(fn=cmd_check_public)
-    sub.add_parser("guides").set_defaults(fn=cmd_guides)
-    p = sub.add_parser("cloud-script")
-    p.add_argument("--check", action="store_true", help="only report whether cloud/setup.sh is current")
-    p.set_defaults(fn=cmd_cloud_script)
     p = sub.add_parser("pending")
     p.add_argument("--limit", type=int)
     p.set_defaults(fn=cmd_pending)

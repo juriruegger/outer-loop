@@ -33,17 +33,5 @@
     "~/.claude/projects/-home-alex-main-project/memory",
     "~/.codex/AGENTS.md"
   ],
-  "guides": {
-    "scopes": {
-      "~/.claude/skills/main-project-release": "alex/main-project"
-    },
-    "cloud": {
-      "instructions": "~/.claude/CLAUDE.md",
-      "skip_sections": ["A section about this machine"],
-      "notes": {
-        "alex/main-project": ["release-*.md", "review-style.md"]
-      }
-    }
-  },
   "public_denylist": ["my-employer", "internal-hostname"]
 }
