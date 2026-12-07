@@ -1,155 +1,192 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 750" width="900" height="750" role="img" aria-label="Diagram of two concentric loops, drawn like an amber CRT terminal. Inner loop, in the centre: the owner asks, coding agents build with their instructions, PRs and threads become finished work, and results return to the owner one turn at a time. Outer loop, a ring around it with three scheduled stations: Review (daily) receives the transcripts of finished work and writes a fault log; Fix (weekly) ranks causes by cost, sends the smallest change into the agents' instructions and records it in a change log; Judge (every 4 weeks) compares fault rates before and after, keeps or reverts each change, and feeds the reviewer's error rate back to Review. The owner steers with retro: flags, by labelling faults right or wrong, by reviewing the fixer's PRs, and by undoing any change.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 750" width="900" height="750" role="img" aria-label="Diagram of two concentric loops in a pastel Memphis style. Inner loop, in the centre: the owner asks, coding agents build with their instructions, PRs and threads become finished work, and results return to the owner one turn at a time. Outer loop, a ring around it with three scheduled stations: Review (daily) receives the transcripts of finished work and writes a fault log; Fix (weekly) ranks root causes by cost, sends the smallest change into the agents' instructions and records it in a change log; Judge (every 4 weeks) compares fault rates before and after, keeps or reverts each change, and feeds the reviewer's error rate back to Review. The owner steers with retro: flags, by labelling faults right or wrong, by reviewing the fixer's PRs, and by undoing any change.">
   <style>
-    text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: 12px; }
-    .panel { fill: #15110a; stroke: #4a3a1c; }
-    .scan { stroke: #000000; stroke-opacity: 0.28; }
-    .t { fill: #ffc857; }
-    .m { fill: #b98f45; }
-    .box { fill: #1f190d; stroke: #8a6a2c; }
-    .stage { fill: #1f190d; stroke: #ffb000; }
-    .a { stroke: #ffb000; }
-    .af { fill: #ffb000; }
-    .ms { stroke: #b98f45; }
-    .mf { fill: #b98f45; }
-    .os { stroke: #c9a6ff; }
-    .of { fill: #c9a6ff; }
-    .pill { fill: #2a2140; stroke: #c9a6ff; }
-    .inv { fill: #15110a; }
-    .line { fill: none; stroke-width: 1.75; }
-    .ring { fill: none; stroke-width: 2.5; }
-    .thin { fill: none; stroke-width: 1.5; }
-    .b { font-weight: 700; }
-    .h { font-size: 14px; font-weight: 700; letter-spacing: 1px; }
+    text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 13px; }
+    .panel { fill: #fff8ec; stroke: #2b2440; }
+    .t { fill: #2b2440; }
+    .m { fill: #5c5470; }
+    .ink { fill: #2b2440; }
+    .inks { stroke: #2b2440; fill: none; }
+    .white { fill: #ffffff; }
+    .mint { fill: #b9f2d6; }
+    .peach { fill: #ffd0b0; }
+    .lilac { fill: #dccbff; }
+    .butter { fill: #fff0a8; }
+    .aqua { fill: #c8f4f0; }
+    .pink { fill: #ffb3d1; }
+    .o { stroke: #2b2440; stroke-width: 2; }
+    .skyband { stroke: #8ccbff; fill: none; }
+    .sunband { stroke: #ffd866; fill: none; }
+    .os { stroke: #d6337f; fill: none; stroke-width: 2; }
+    .of { fill: #d6337f; }
+    .line { stroke-width: 2; }
+    .b { font-weight: 600; }
+    .h { font-size: 15px; font-weight: 700; }
     .n { font-size: 14px; font-weight: 700; }
-    .cap { font-weight: 700; letter-spacing: 1.2px; }
+    .s { font-size: 12px; }
+    .cap { font-size: 12px; font-weight: 700; letter-spacing: 1.2px; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
     .mid { text-anchor: middle; }
     .end { text-anchor: end; }
   </style>
   <defs>
-    <marker id="ha" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path class="af" d="M0,0.5 L9.5,5 L0,9.5 z"/></marker>
-    <marker id="hm" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path class="mf" d="M0,0.5 L9.5,5 L0,9.5 z"/></marker>
-    <marker id="ho" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path class="of" d="M0,0.5 L9.5,5 L0,9.5 z"/></marker>
-    <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><line class="scan" x1="0" y1="3.500" x2="4" y2="3.500" stroke-width="1"/></pattern>
-    <radialGradient id="tube" cx="50%" cy="50%" r="65%"><stop offset="0" stop-color="#ffb000" stop-opacity="0.07"/><stop offset="1" stop-color="#ffb000" stop-opacity="0"/></radialGradient>
-    <filter id="glow" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="3" result="g"/><feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <marker id="hb" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="16" refX="15" refY="8" orient="auto"><path class="ink" d="M0,0 L17,8 L0,16 z"/></marker>
+    <marker id="hs" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="12" refX="11" refY="6" orient="auto"><path class="ink" d="M0,0 L13,6 L0,12 z"/></marker>
+    <marker id="hi" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" refX="10" refY="5" orient="auto"><path class="ink" d="M0,0 L10.500,5 L0,10 z"/></marker>
+    <marker id="ho" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" refX="10" refY="5" orient="auto"><path class="of" d="M0,0 L10.500,5 L0,10 z"/></marker>
+    <pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle class="ink" cx="3" cy="3" r="1.800"/></pattern>
   </defs>
 
-  <!-- screen -->
-  <rect class="panel" x="2" y="2" width="896" height="746" rx="22" stroke-width="2"/>
-  <rect x="2" y="2" width="896" height="746" rx="22" fill="url(#tube)"/>
-  <rect x="2" y="2" width="896" height="746" rx="22" fill="url(#scan)"/>
+  <!-- panel -->
+  <rect class="panel" x="2" y="2" width="896" height="746" rx="22" stroke-width="2.500"/>
 
-  <text class="m" x="24" y="38">$ outer-loop</text>
-  <rect class="af" x="114" y="27" width="8" height="14"/>
+  <!-- decorations, kept clear of every label -->
+  <rect x="96" y="40" width="84" height="48" fill="url(#dots)"/>
+  <path class="butter o" d="M34,96 L64,40 L94,96 z"/>
+  <circle class="pink o" cx="214" cy="60" r="16"/>
+  <path class="inks" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M700,56 q12,-18 24,0 t24,0 t24,0 t24,0 t24,0"/>
+  <circle class="mint o" cx="846" cy="104" r="14"/>
+  <path class="lilac o" d="M742,90 h30 v30 h-30 z" transform="rotate(14 757 105)"/>
+  <rect x="30" y="632" width="60" height="48" fill="url(#dots)"/>
+  <path class="peach o" d="M112,690 a26,26 0 0 1 52,0 z"/>
+  <path class="inks" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M740,712 l14,-16 l14,16 l14,-16 l14,16 l14,-16 l14,16 l14,-16 l14,16"/>
+  <path class="aqua o" d="M836,640 L866,640 L851,668 z"/>
+
+  <!-- offset shadows -->
+  <rect class="ink" x="344" y="42" width="220" height="104" rx="10"/>
+  <rect class="ink" x="614" y="489" width="200" height="110" rx="10"/>
+  <rect class="ink" x="94" y="489" width="200" height="110" rx="10"/>
+  <rect class="ink" x="266" y="304" width="150" height="50" rx="10"/>
+  <rect class="ink" x="369" y="497" width="170" height="90" rx="10"/>
+  <rect class="ink" x="517" y="312" width="100" height="34" rx="17"/>
 
   <!-- outer ring: centre 450,390 radius 300 -->
-  <g filter="url(#glow)">
-    <path class="a ring" d="M572,115.900 A300,300 0 0 1 735.500,482.200" marker-end="url(#ha)"/>
-    <path class="a ring" d="M667.300,596.900 A300,300 0 0 1 233.100,597.300" marker-end="url(#ha)"/>
-    <path class="a ring" d="M164.500,482.200 A300,300 0 0 1 328,115.900" marker-end="url(#ha)"/>
-  </g>
+  <path class="inks" stroke-width="11" d="M562.400,111.800 A300,300 0 0 1 735.500,482.200"/>
+  <path class="inks" stroke-width="11" d="M667.300,596.900 A300,300 0 0 1 233.100,597.300"/>
+  <path class="inks" stroke-width="11" d="M164.500,482.200 A300,300 0 0 1 337.600,111.800"/>
+  <path class="skyband" stroke-width="6.500" d="M562.400,111.800 A300,300 0 0 1 735.500,482.200" marker-end="url(#hb)"/>
+  <path class="skyband" stroke-width="6.500" d="M667.300,596.900 A300,300 0 0 1 233.100,597.300" marker-end="url(#hb)"/>
+  <path class="skyband" stroke-width="6.500" d="M164.500,482.200 A300,300 0 0 1 337.600,111.800" marker-end="url(#hb)"/>
 
   <!-- inner circle: centre 450,390 radius 130 -->
-  <path class="ms thin" d="M577.200,363 A130,130 0 0 1 531.800,491" marker-end="url(#hm)"/>
-  <path class="ms thin" d="M368.200,491 A130,130 0 0 1 325.700,352" marker-end="url(#hm)"/>
-  <path class="ms thin" d="M358.100,298.100 A130,130 0 0 1 548.900,305.600" marker-end="url(#hm)"/>
+  <path class="inks" stroke-width="8" d="M577.200,363 A130,130 0 0 1 531.800,491"/>
+  <path class="inks" stroke-width="8" d="M368.200,491 A130,130 0 0 1 325.700,352"/>
+  <path class="inks" stroke-width="8" d="M358.100,298.100 A130,130 0 0 1 548.900,305.600"/>
+  <path class="sunband" stroke-width="4" d="M577.200,363 A130,130 0 0 1 531.800,491" marker-end="url(#hs)"/>
+  <path class="sunband" stroke-width="4" d="M368.200,491 A130,130 0 0 1 325.700,352" marker-end="url(#hs)"/>
+  <path class="sunband" stroke-width="4" d="M358.100,298.100 A130,130 0 0 1 548.900,305.600" marker-end="url(#hs)"/>
 
   <!-- loop names -->
   <text class="t cap mid" x="450" y="195">OUTER LOOP</text>
-  <text class="m mid" x="450" y="212">runs on a schedule</text>
+  <text class="m s mid" x="450" y="212">scheduled, unattended</text>
   <text class="t cap mid" x="450" y="383">INNER LOOP</text>
-  <text class="m mid" x="450" y="401">one turn at a time</text>
+  <text class="m s mid" x="450" y="401">one turn at a time</text>
 
   <!-- inner loop labels -->
-  <text class="m mid" x="450" y="283">results</text>
-  <text class="m end" x="548" y="442">asks</text>
-  <text class="m" x="352" y="442">PRs, threads</text>
+  <text class="t mid" x="450" y="286">results</text>
+  <text class="t end" x="546" y="442">asks</text>
+  <text class="t" x="354" y="442">PRs, threads</text>
 
   <!-- inner loop nodes -->
-  <rect class="pill" x="513" y="308" width="100" height="34" rx="3" stroke-width="1.5"/>
-  <text class="of h mid" x="563" y="330">OWNER</text>
+  <rect class="pink o" x="513" y="308" width="100" height="34" rx="17"/>
+  <text class="t h mid" x="563" y="330">Owner</text>
 
-  <rect class="box" x="262" y="300" width="150" height="50" rx="3" stroke-width="1.5"/>
+  <rect class="aqua o" x="262" y="300" width="150" height="50" rx="10"/>
   <text class="t n mid" x="337" y="321">Finished work</text>
-  <text class="m mid" x="337" y="338">PR or idle thread</text>
+  <text class="m s mid" x="337" y="338">merged PR, idle thread</text>
 
-  <rect class="box" x="365" y="493" width="170" height="90" rx="3" stroke-width="1.5"/>
+  <rect class="butter o" x="365" y="493" width="170" height="90" rx="10"/>
   <text class="t n mid" x="450" y="516">Coding agents</text>
-  <text class="m mid" x="450" y="533">Claude Code, Codex</text>
-  <line class="box" x1="365" y1="547" x2="535" y2="547" stroke-width="1.5" stroke-dasharray="4 3"/>
-  <text class="t b mid" x="450" y="569">their instructions</text>
+  <text class="m s mid" x="450" y="533">Claude Code, Codex</text>
+  <line class="inks" x1="365" y1="547" x2="535" y2="547" stroke-width="2" stroke-dasharray="5 4"/>
+  <text class="t b mid" x="450" y="569.500">their instructions</text>
 
   <!-- flows between the loops -->
-  <line class="a line" x1="310" y1="300" x2="400" y2="144" marker-end="url(#ha)"/>
-  <text class="t end" x="343" y="218">transcripts</text>
-  <text class="m end" x="334" y="235">one per unit</text>
+  <line class="inks line" x1="310" y1="299" x2="401" y2="147" marker-end="url(#hi)"/>
+  <text class="t b end" x="343" y="218">transcripts</text>
+  <text class="m s end" x="334" y="235">one per unit</text>
 
-  <line class="a line" x1="610" y1="565" x2="535" y2="565" marker-end="url(#ha)"/>
-  <text class="t mid" x="573" y="541">smallest</text>
-  <text class="t mid" x="573" y="556">change</text>
+  <line class="inks line" x1="610" y1="565" x2="540" y2="565" marker-end="url(#hi)"/>
+  <text class="t b mid" x="575" y="541">smallest</text>
+  <text class="t b mid" x="575" y="556">change</text>
 
-  <line class="a line" x1="290" y1="565" x2="365" y2="565" marker-end="url(#ha)"/>
-  <text class="t mid" x="327" y="541">keep or</text>
-  <text class="t mid" x="327" y="556">revert</text>
+  <line class="inks line" x1="294" y1="565" x2="364" y2="565" marker-end="url(#hi)"/>
+  <text class="t b mid" x="329" y="541">keep or</text>
+  <text class="t b mid" x="329" y="556">revert</text>
 
   <!-- ring labels -->
-  <text class="t b" x="760" y="380">fault log</text>
-  <text class="m" x="760" y="397">agent-minutes,</text>
-  <text class="m" x="760" y="412">tokens</text>
+  <text class="t b" x="764" y="380">fault log</text>
+  <text class="m s" x="764" y="397">agent-minutes,</text>
+  <text class="m s" x="764" y="412">tokens</text>
 
-  <text class="t b mid" x="450" y="712">change log</text>
-  <text class="m mid" x="450" y="729">prediction + revert patch</text>
+  <text class="t b mid" x="450" y="714">change log</text>
+  <text class="m s mid" x="450" y="731">prediction + revert patch</text>
 
-  <text class="t b end" x="138" y="372">reviewer</text>
-  <text class="t b end" x="138" y="388">error rate</text>
-  <text class="m end" x="138" y="405">via owner labels</text>
+  <text class="t b end" x="136" y="386">reviewer error rate</text>
+  <text class="m s end" x="136" y="403">from owner's labels</text>
 
   <!-- station 1: review -->
-  <rect class="stage" x="330" y="38" width="240" height="104" rx="3" stroke-width="1.5"/>
-  <rect class="af" x="344" y="53" width="22" height="22"/>
-  <text class="inv b mid" x="355" y="68.500">1</text>
-  <text class="t h" x="376" y="69">REVIEW</text>
-  <text class="m end" x="556" y="68.500">[daily]</text>
-  <text class="t" x="344" y="93"><tspan class="m">&gt;</tspan> one reviewer per unit</text>
-  <text class="t" x="344" y="111"><tspan class="m">&gt;</tspan> reads the whole transcript</text>
-  <text class="t" x="344" y="129"><tspan class="m">&gt;</tspan> logs faults, cost, cause</text>
+  <rect class="mint o" x="340" y="38" width="220" height="104" rx="10"/>
+  <circle class="ink" cx="364" cy="64" r="11"/>
+  <text class="white b mid" x="364" y="68.500">1</text>
+  <text class="t h" x="384" y="69">Review</text>
+  <rect class="white o" x="498" y="53" width="48" height="22" rx="11" stroke-width="1.500"/>
+  <text class="t s mid" x="522" y="68">daily</text>
+  <circle class="ink" cx="360" cy="89" r="2.200"/>
+  <text class="t" x="370" y="93">one reviewer agent per unit</text>
+  <circle class="ink" cx="360" cy="107" r="2.200"/>
+  <text class="t" x="370" y="111">reads the whole transcript</text>
+  <circle class="ink" cx="360" cy="125" r="2.200"/>
+  <text class="t" x="370" y="129">logs faults, cost, root cause</text>
 
   <!-- station 2: fix -->
-  <rect class="stage" x="610" y="485" width="220" height="110" rx="3" stroke-width="1.5"/>
-  <rect class="af" x="624" y="500" width="22" height="22"/>
-  <text class="inv b mid" x="635" y="515.500">2</text>
-  <text class="t h" x="656" y="516">FIX</text>
-  <text class="m end" x="816" y="515.500">[weekly]</text>
-  <text class="t" x="624" y="545"><tspan class="m">&gt;</tspan> ranks causes by cost</text>
-  <text class="t" x="624" y="563"><tspan class="m">&gt;</tspan> confirms in transcripts</text>
-  <text class="t" x="624" y="581"><tspan class="m">&gt;</tspan> cuts stale rules first</text>
+  <rect class="peach o" x="610" y="485" width="200" height="110" rx="10"/>
+  <circle class="ink" cx="634" cy="511" r="11"/>
+  <text class="white b mid" x="634" y="515.500">2</text>
+  <text class="t h" x="654" y="516">Fix</text>
+  <rect class="white o" x="738" y="500" width="58" height="22" rx="11" stroke-width="1.500"/>
+  <text class="t s mid" x="767" y="515">weekly</text>
+  <circle class="ink" cx="630" cy="541" r="2.200"/>
+  <text class="t" x="640" y="545">ranks root causes by cost</text>
+  <circle class="ink" cx="630" cy="559" r="2.200"/>
+  <text class="t" x="640" y="563">confirms in transcripts</text>
+  <circle class="ink" cx="630" cy="577" r="2.200"/>
+  <text class="t" x="640" y="581">cuts stale rules first</text>
 
   <!-- station 3: judge -->
-  <rect class="stage" x="70" y="485" width="220" height="110" rx="3" stroke-width="1.5"/>
-  <rect class="af" x="84" y="500" width="22" height="22"/>
-  <text class="inv b mid" x="95" y="515.500">3</text>
-  <text class="t h" x="116" y="516">JUDGE</text>
-  <text class="m end" x="276" y="515.500">[every 4 weeks]</text>
-  <text class="t" x="84" y="545"><tspan class="m">&gt;</tspan> fault rate before/after</text>
-  <text class="t" x="84" y="563"><tspan class="m">&gt;</tspan> keeps or reverts changes</text>
-  <text class="t" x="84" y="581"><tspan class="m">&gt;</tspan> corrects the fixer</text>
+  <rect class="lilac o" x="90" y="485" width="200" height="110" rx="10"/>
+  <circle class="ink" cx="114" cy="511" r="11"/>
+  <text class="white b mid" x="114" y="515.500">3</text>
+  <text class="t h" x="134" y="516">Judge</text>
+  <rect class="white o" x="188" y="500" width="90" height="22" rx="11" stroke-width="1.500"/>
+  <text class="t s mid" x="233" y="515">every 4 weeks</text>
+  <circle class="ink" cx="110" cy="541" r="2.200"/>
+  <text class="t" x="120" y="545">fault rate before / after</text>
+  <circle class="ink" cx="110" cy="559" r="2.200"/>
+  <text class="t" x="120" y="563">keeps or reverts changes</text>
+  <circle class="ink" cx="110" cy="577" r="2.200"/>
+  <text class="t" x="120" y="581">corrects the fixer</text>
 
   <!-- owner touchpoints -->
-  <line class="os thin" x1="590" y1="308" x2="500" y2="144" marker-end="url(#ho)"/>
-  <text class="of b" x="557" y="222">retro: flag</text>
+  <line class="os" x1="590" y1="308" x2="499" y2="147" marker-end="url(#ho)"/>
+  <rect class="ink" x="558" y="208" width="92" height="26" rx="13"/>
+  <rect class="pink o" x="555" y="205" width="92" height="26" rx="13" stroke-width="1.500"/>
+  <text class="t b s mid" x="601" y="222"><tspan class="code">retro:</tspan> flag</text>
 
-  <line class="os thin" x1="732" y1="390" x2="748" y2="390" marker-end="url(#ho)"/>
-  <rect class="pill" x="588" y="377" width="144" height="26" rx="3"/>
-  <text class="of b mid" x="660" y="394">labels right/wrong</text>
+  <line class="os" x1="731" y1="390" x2="744" y2="390" marker-end="url(#ho)"/>
+  <rect class="ink" x="599" y="380" width="132" height="26" rx="13"/>
+  <rect class="pink o" x="596" y="377" width="132" height="26" rx="13" stroke-width="1.500"/>
+  <text class="t b s mid" x="662" y="394">labels right / wrong</text>
 
-  <line class="os thin" x1="755" y1="620" x2="755" y2="597" marker-end="url(#ho)"/>
-  <rect class="pill" x="691" y="620" width="128" height="26" rx="3"/>
-  <text class="of b mid" x="755" y="637">reviews its PRs</text>
+  <line class="os" x1="755" y1="622" x2="755" y2="600" marker-end="url(#ho)"/>
+  <rect class="ink" x="698" y="625" width="120" height="26" rx="13"/>
+  <rect class="pink o" x="695" y="622" width="120" height="26" rx="13" stroke-width="1.500"/>
+  <text class="t b s mid" x="755" y="639">reviews its PRs</text>
 
-  <line class="os thin" x1="450" y1="656" x2="450" y2="688" marker-end="url(#ho)"/>
-  <rect class="pill" x="374" y="630" width="152" height="26" rx="3"/>
-  <text class="of b mid" x="450" y="647">can undo any change</text>
+  <line class="os" x1="450" y1="659" x2="450" y2="684" marker-end="url(#ho)"/>
+  <rect class="ink" x="383" y="633" width="140" height="26" rx="13"/>
+  <rect class="pink o" x="380" y="630" width="140" height="26" rx="13" stroke-width="1.500"/>
+  <text class="t b s mid" x="450" y="647">can undo any change</text>
 
-  <rect class="pill" x="24" y="712" width="26" height="14" rx="2"/>
-  <text class="of cap" x="58" y="723.500">OWNER STEERS</text>
+  <rect class="pink o" x="24" y="712" width="28" height="15" rx="7.500" stroke-width="1.500"/>
+  <text class="t cap" x="60" y="724">OWNER STEERS</text>
 </svg>
