@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 470" role="img" aria-label="Each role's run reads the public skill's base prompts and the private data repo's overlays, then pushes its results to the data repo. The loop proposes skill changes as patches that only you apply. Its fixes land in global files when a fault shows up in several repos, and in that repo's own layer when it is about one codebase.">
+  <style>
+    text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #f0f6fc; }
+    .muted { fill: #9198a1; }
+    .title { font-size: 15px; font-weight: 600; }
+    .small { font-size: 12px; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; fill: #f0f6fc; }
+    .label { font-size: 12px; fill: #4493f8; }
+    .box { fill: #151b23; stroke: #3d444d; stroke-width: 1.2; }
+    .run { fill: #0d1117; stroke: #4493f8; stroke-width: 1.4; }
+    .flow { fill: none; stroke: #4493f8; stroke-width: 1.8; }
+    .flow-dash { fill: none; stroke: #4493f8; stroke-width: 1.6; stroke-dasharray: 5 4; }
+    .head-acc { fill: #4493f8; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" class="head-acc"/>
+    </marker>
+  </defs>
+
+  <!-- public skill -->
+  <rect x="30" y="60" width="260" height="160" rx="10" class="box"/>
+  <text x="50" y="90" class="title">Public skill</text>
+  <text x="50" y="108" class="small muted">same for everyone</text>
+  <text x="50" y="136" class="mono">roles/  4 role prompts</text>
+  <text x="50" y="158" class="mono">taxonomy.md</text>
+  <text x="50" y="180" class="mono">scripts/retro.py</text>
+  <text x="50" y="202" class="mono">templates/</text>
+
+  <!-- private data repo -->
+  <rect x="610" y="60" width="260" height="160" rx="10" class="box"/>
+  <text x="630" y="90" class="title">Private data repo</text>
+  <text x="630" y="108" class="small muted">yours, synced on every run</text>
+  <text x="630" y="136" class="mono">config.json  local/ overlays</text>
+  <text x="630" y="158" class="mono">data/faults  data/metrics</text>
+  <text x="630" y="180" class="mono">data/changes  reports/</text>
+  <text x="630" y="202" class="mono">mirror/  proposals/</text>
+
+  <!-- a run -->
+  <rect x="350" y="80" width="200" height="120" rx="10" class="run"/>
+  <text x="450" y="106" text-anchor="middle" class="title">A role's run</text>
+  <text x="370" y="130" class="small">1  sync: pull</text>
+  <text x="370" y="150" class="small">2  prompt = base + overlay</text>
+  <text x="370" y="170" class="small">3  review, fix or judge</text>
+  <text x="370" y="190" class="small">4  sync: push</text>
+
+  <path d="M 290 120 H 346" class="flow" marker-end="url(#a)"/>
+  <text x="318" y="112" text-anchor="middle" class="label">base</text>
+
+  <path d="M 610 115 H 554" class="flow" marker-end="url(#a)"/>
+  <text x="582" y="107" text-anchor="middle" class="label">overlays</text>
+  <path d="M 550 165 H 606" class="flow" marker-end="url(#a)"/>
+  <text x="578" y="183" text-anchor="middle" class="label">results</text>
+
+  <!-- proposals: data -> skill, owner only -->
+  <path d="M 740 60 V 30 H 160 V 56" class="flow-dash" marker-end="url(#a)"/>
+  <text x="450" y="22" text-anchor="middle" class="label">proposal patches · only you apply and push them</text>
+
+  <!-- where fixes land -->
+  <path d="M 450 200 V 266" class="flow"/>
+  <text x="462" y="240" class="label">the fixer's changes</text>
+  <path d="M 450 266 H 280 V 306" class="flow" marker-end="url(#a)"/>
+  <path d="M 450 266 H 620 V 306" class="flow" marker-end="url(#a)"/>
+
+  <rect x="130" y="310" width="300" height="130" rx="10" class="box"/>
+  <text x="150" y="340" class="title">Seen in several repos</text>
+  <text x="150" y="358" class="small muted">or about how you work</text>
+  <text x="150" y="386" class="small">global personal files:</text>
+  <text x="150" y="406" class="mono">~/.claude/CLAUDE.md, skills,</text>
+  <text x="150" y="424" class="mono">settings, ~/.codex/AGENTS.md</text>
+
+  <rect x="470" y="310" width="300" height="130" rx="10" class="box"/>
+  <text x="490" y="340" class="title">About one codebase</text>
+  <text x="490" y="358" class="small muted">its commands, layout, conventions</text>
+  <text x="490" y="386" class="small">that repo's own layer:</text>
+  <text x="490" y="406" class="small">its agent memory directory, or</text>
+  <text x="490" y="424" class="small">a PR to its instructions you review</text>
+</svg>
